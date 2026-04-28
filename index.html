@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eliza Vilcina — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --ink: #1a1410;
+      --terracotta: #c4603a;
+      --warm-grey: #8a8075;
+      --pale: #ede8de;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, opacity 0.15s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid var(--terracotta);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.35s ease, opacity 0.35s;
+      opacity: 0.5;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 3rem;
+      mix-blend-mode: multiply;
+    }
+    nav .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    nav ul {
+      list-style: none;
+      display: flex; gap: 2.5rem;
+    }
+    nav ul a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm-grey);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    nav ul a:hover { color: var(--terracotta); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8rem 4rem 6rem 3rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-name {
+      font-size: clamp(4rem, 7vw, 7rem);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+    .hero-subtitle {
+      margin-top: 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--warm-grey);
+      line-height: 1.6;
+      max-width: 340px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-contact {
+      margin-top: 3.5rem;
+      display: flex; flex-direction: column; gap: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .hero-contact a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .hero-contact a:hover { color: var(--terracotta); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--terracotta) 0%, #8b3a20 50%, #2d1a0e 100%);
+      opacity: 0;
+      animation: fadeIn 1s 0.1s forwards;
+    }
+    .hero-right::after {
+      content: 'E';
+      position: absolute;
+      bottom: -2rem; right: -1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.05);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem; left: 3rem;
+      display: flex; align-items: center; gap: 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-grey);
+      opacity: 0;
+      animation: fadeIn 1s 1.2s forwards;
+    }
+    .hero-scroll::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--warm-grey);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 7rem 3rem;
+    }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+    .section-title em { font-style: italic; color: var(--terracotta); }
+
+    /* ABOUT */
+    #about {
+      background: var(--pale);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .about-body {
+      font-size: 1.2rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+    .tools-grid {
+      margin-top: 2.5rem;
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+    }
+    .tool-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      transition: background 0.2s, color 0.2s;
+    }
+    .tool-tag:hover { background: var(--ink); color: var(--cream); }
+
+    /* WORK */
+    #work { background: var(--cream); }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2px;
+      margin-top: 3rem;
+    }
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--ink);
+      cursor: none;
+    }
+    .work-card-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.6s ease;
+    }
+    .work-card:hover .work-card-bg { transform: scale(1.05); }
+    .work-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,20,16,0.9) 0%, transparent 60%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+    }
+    .work-card-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--terracotta);
+      margin-bottom: 0.4rem;
+    }
+    .work-card-title {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+    .work-card-desc {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: rgba(245,240,232,0.65);
+      font-weight: 300;
+      line-height: 1.5;
+      max-width: 280px;
+    }
+
+    .work-card-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* GALLERY GRID */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 1.5rem;
+    }
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.3s, transform 0.4s;
+      cursor: zoom-in;
+    }
+    .gallery-grid img:hover { opacity: 0.85; transform: scale(1.02); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(26,20,16,0.95);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 2rem; right: 2rem;
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.2em; color: var(--cream);
+      background: none; border: 1px solid rgba(245,240,232,0.3);
+      padding: 0.5rem 1rem; cursor: pointer;
+    }
+
+    /* SKILLS */
+    #skills {
+      background: var(--ink);
+      color: var(--cream);
+    }
+    #skills .section-title em { color: var(--terracotta); }
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    .skill-item {
+      border-top: 1px solid rgba(245,240,232,0.15);
+      padding-top: 1.5rem;
+    }
+    .skill-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--terracotta);
+      margin-bottom: 0.8rem;
+    }
+    .skill-name {
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 0.8rem;
+    }
+    .skill-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(245,240,232,0.5);
+      line-height: 1.6;
+    }
+
+    /* PUBLICATIONS */
+    #publications { background: var(--pale); }
+    .pub-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      margin-top: 3rem;
+      border: 1px solid rgba(26,20,16,0.1);
+    }
+    .pub-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 2rem;
+      background: var(--cream);
+      text-decoration: none;
+      color: var(--ink);
+      transition: background 0.2s;
+      border: 1px solid rgba(26,20,16,0.06);
+      gap: 1rem;
+    }
+    .pub-link:hover { background: var(--terracotta); color: var(--cream); }
+    .pub-link-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+    }
+    .pub-link-arrow { font-size: 1.2rem; transition: transform 0.2s; }
+    .pub-link:hover .pub-link-arrow { transform: translate(4px, -4px); }
+
+    /* CONTACT */
+    #contact {
+      background: var(--terracotta);
+      color: var(--cream);
+      text-align: center;
+      padding: 8rem 3rem;
+    }
+    #contact .section-title {
+      font-size: clamp(3rem, 6vw, 6rem);
+      color: var(--cream);
+    }
+    #contact .section-title em { color: rgba(245,240,232,0.4); }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(245,240,232,0.4);
+      padding-bottom: 0.3rem;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+    .contact-link:hover { border-color: var(--cream); opacity: 0.7; }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--warm-grey);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav ul { gap: 1.5rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 8rem 1.5rem 4rem; }
+      #about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      .skills-list { grid-template-columns: 1fr; gap: 2rem; }
+      .pub-links { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-links { gap: 1.5rem; flex-direction: column; align-items: center; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav>
+    <a href="#" class="logo">Eliza Vilcina</a>
+    <ul>
+      <li><a href="#about">Par mani</a></li>
+      <li><a href="#work">Darbi</a></li>
+      <li><a href="#skills">Prasmes</a></li>
+      <li><a href="#contact">Kontakti</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Radošais dizains — Rīga, Latvija</p>
+      <h1 class="hero-name">
+        Eliza<br><em>Vilcina</em>
+      </h1>
+      <p class="hero-subtitle">
+        Grafiskā dizainere un satura veidotāja — sociālie mediji, vizuālā komunikācija un radošie projekti.
+      </p>
+      <div class="hero-contact">
+        <a href="mailto:eliza.vilcina@icloud.com">eliza.vilcina@icloud.com</a>
+        <a href="tel:+371202026252">+371 202 026 252</a>
+        <a href="https://instagram.com/elizavilcina" target="_blank">@elizavilcina</a>
+      </div>
+    </div>
+    <div class="hero-right"></div>
+    <div class="hero-scroll">Scroll to explore</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div>
+      <p class="section-label">01 — Par mani</p>
+      <h2 class="section-title reveal">Radoša<br><em>pieeja</em></h2>
+    </div>
+    <div class="reveal">
+      <p class="about-body">
+        Esmu grafiskā dizainere no Rīgas, Latvijā. Strādāju ar vizuālo komunikāciju sociālajos medijos, reklāmas materiāliem un radošo prezentāciju izstrādi. Mana pieredze ietver darbu ar RTU ADI, WashCar un studiju projektiem Grieķijā.
+      </p>
+      <p class="about-body" style="margin-top:1.5rem; color: var(--warm-grey);">
+        Publicēju saturu Instagram, Facebook un TikTok platformās — gan video reelus, gan fotogrāfijas un grafiskos materiālus klientu piesaistei.
+      </p>
+      <div class="tools-grid">
+        <span class="tool-tag">Canva</span>
+        <span class="tool-tag">Adobe Photoshop</span>
+        <span class="tool-tag">Adobe Illustrator</span>
+        <span class="tool-tag">InDesign</span>
+        <span class="tool-tag">Lightroom</span>
+        <span class="tool-tag">CapCut</span>
+        <span class="tool-tag">Instagram</span>
+        <span class="tool-tag">Facebook</span>
+        <span class="tool-tag">TikTok</span>
+        <span class="tool-tag">LinkedIn</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <p class="section-label reveal">02 — Darbu portfolio</p>
+    <h2 class="section-title reveal">Izvēlētie<br><em>projekti</em></h2>
+
+    <div class="work-grid">
+
+      <div class="work-card reveal">
+        <div class="work-card-bg"><img src="https://document-export.canva.com/ftdck/DAHGWUftdck/83/thumbnail/0002.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T221058Z&X-Amz-Expires=45287&X-Amz-Signature=4b21af8aa2660462cbd5b771e384a2622c3e2b60654fca78308b39d382996e30&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A45%3A45%20GMT" alt="RTU ADI — reklāmas materiāli" loading="lazy"></div>
+        <div class="work-card-overlay">
+          <p class="work-card-year">2025 – 2026</p>
+          <h3 class="work-card-title">RTU ADI</h3>
+          <p class="work-card-desc">Reklāmas materiāli vieslektoru lekcijām — mājaslapa, sociālie mediji un druka.</p>
+        </div>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="work-card-bg"><img src="https://document-export.canva.com/ftdck/DAHGWUftdck/90/thumbnail/0003.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T105203Z&X-Amz-Expires=85306&X-Amz-Signature=11b1a50061d1888f06d8fd6846bcceef2b8ef899cda9de652fe91055b3aed41d&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A33%3A49%20GMT" alt="RTU ADI — video saturs" loading="lazy"></div>
+        <div class="work-card-overlay">
+          <p class="work-card-year">2025 – 2026</p>
+          <h3 class="work-card-title">RTU ADI — Video</h3>
+          <p class="work-card-desc">Video reeli un fotogrāfijas kā pasākumu atskaites materiāli.</p>
+        </div>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="work-card-bg"><img src="https://document-export.canva.com/ftdck/DAHGWUftdck/89/thumbnail/0005.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T170329Z&X-Amz-Expires=63383&X-Amz-Signature=ffa91d043d35360a88d5dead3e86b9bef9f66e896e1524eda228ed6394e77d80&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A39%3A52%20GMT" alt="WashCar — sociālie mediji" loading="lazy"></div>
+        <div class="work-card-overlay">
+          <p class="work-card-year">2025</p>
+          <h3 class="work-card-title">WashCar</h3>
+          <p class="work-card-desc">Publikācijas sociālajos medijos 2–3 reizes nedēļā. Push paziņojumi un digitālās vides reklāmas.</p>
+        </div>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="work-card-bg"><img src="https://document-export.canva.com/ftdck/DAHGWUftdck/89/thumbnail/0007.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T203109Z&X-Amz-Expires=50791&X-Amz-Signature=63517415d1ec13e7ee2e6cf0ab4a53505ef5fe7e237d279a57941473325d3d6a&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A37%3A40%20GMT" alt="WashCar — vides grafiskas reklāmas" loading="lazy"></div>
+        <div class="work-card-overlay">
+          <p class="work-card-year">2025</p>
+          <h3 class="work-card-title">WashCar — Reklāmas</h3>
+          <p class="work-card-desc">Digitālās vides grafiskas reklāmas un INBOX baneri klientu piesaistei.</p>
+        </div>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="work-card-bg"><img src="https://document-export.canva.com/ftdck/DAHGWUftdck/49/thumbnail/0010.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260428T050044Z&X-Amz-Expires=22452&X-Amz-Signature=cad8ec522a83a89fa542673f3bad07aa06c652c3d1c3f52eecc28e43f4a07a2e&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2011%3A14%3A56%20GMT" alt="Studiju planētes — Grieķija" loading="lazy"></div>
+        <div class="work-card-overlay">
+          <p class="work-card-year">2024</p>
+          <h3 class="work-card-title">Studiju planētes</h3>
+          <p class="work-card-desc">University of West Attica, Atēnas. Mēbeļu dizaina kolekcija un CAMPER veikala koncepcija.</p>
+        </div>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="work-card-bg"><img src="https://document-export.canva.com/ftdck/DAHGWUftdck/6/thumbnail/0007.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T115746Z&X-Amz-Expires=81311&X-Amz-Signature=39d05d11b6025bb7830406dc20b0c246249e297206fa079c90abb75c41e541d9&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A32%3A57%20GMT" alt="Studiju buklets" loading="lazy"></div>
+        <div class="work-card-overlay">
+          <p class="work-card-year">2023</p>
+          <h3 class="work-card-title">Studiju buklets</h3>
+          <p class="work-card-desc">Buklets produkta prezentācijai. Adobe Illustrator un Photoshop. RTU, 2023.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Full portfolio gallery -->
+    <div style="margin-top: 5rem;">
+      <p class="section-label reveal">Visi projektu skati</p>
+      <div class="gallery-grid reveal">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/89/thumbnail/0004.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T103940Z&X-Amz-Expires=88017&X-Amz-Signature=075ba78bcb80c824a652d251bd3b4d011dc1789df8a18f5502d34e73c27785eb&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2011%3A06%3A37%20GMT" alt="Portfolio lapa 4" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/89/thumbnail/0006.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260428T045936Z&X-Amz-Expires=23460&X-Amz-Signature=33a94bd515a23fcfa2d0d298d95d33ec635d58e034d63f08fd9de47d7924278e&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2011%3A30%3A36%20GMT" alt="Portfolio lapa 6" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/89/thumbnail/0008.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T174145Z&X-Amz-Expires=60829&X-Amz-Signature=361c87100681cb01f2ff56a01baf3b8bdbc433cc45780b833c3194b69423270d&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A35%3A34%20GMT" alt="Portfolio lapa 8" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/89/thumbnail/0009.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260428T040650Z&X-Amz-Expires=25728&X-Amz-Signature=8f0f5cca466fefcf6fd1a645a7c6084619d5ba306fe7e316dedc7ee2fc590b22&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2011%3A15%3A38%20GMT" alt="Portfolio lapa 9" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/89/thumbnail/0010.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260428T073235Z&X-Amz-Expires=12598&X-Amz-Signature=3a5f1aabb10d6d26066ffe6dc9c4e44dbcf345d661ef83967c7ed39338136bfe&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2011%3A02%3A33%20GMT" alt="Portfolio lapa 10" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/89/thumbnail/0011.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260428T054933Z&X-Amz-Expires=17083&X-Amz-Signature=f350209026d35f421fe830b7c4962abbd8108bc7b258e8afa1c7e7053d9a3e2f&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A34%3A16%20GMT" alt="Portfolio lapa 11" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/56/thumbnail/0009.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260428T070302Z&X-Amz-Expires=13456&X-Amz-Signature=69310ae9161552c14060180d32ece3be44b44cbb92dc2823dde2b5ce3cb35e93&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A47%3A18%20GMT" alt="Portfolio lapa 12" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/49/thumbnail/0011.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T093707Z&X-Amz-Expires=89976&X-Amz-Signature=c780d6e4bab529f565e4667ccfa6a3c835590058e62eaf131ffe8a6d283b22f0&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A36%3A43%20GMT" alt="Portfolio lapa 14" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/6/thumbnail/0008.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T212849Z&X-Amz-Expires=49804&X-Amz-Signature=3f4d414ff6a7ecc4a0586d0d973331036dcc23daad6abdbce728ddd287056763&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2011%3A18%3A53%20GMT" alt="Portfolio lapa 16" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/6/thumbnail/0009.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T185755Z&X-Amz-Expires=56738&X-Amz-Signature=566064ffb389b1fd4039d114cb84fe17a7305560d92e0aab99bca435577e2ca1&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A43%3A33%20GMT" alt="Portfolio lapa 17" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/6/thumbnail/0010.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260428%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260428T080849Z&X-Amz-Expires=9845&X-Amz-Signature=833a39391d94dfde05739278c14953b82a9fb72c65c93028b1ae181067281c17&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A52%3A54%20GMT" alt="Portfolio lapa 18" loading="lazy">
+        <img src="https://document-export.canva.com/ftdck/DAHGWUftdck/6/thumbnail/0011.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUHWEOTUD6Q%2F20260427%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260427T194918Z&X-Amz-Expires=53814&X-Amz-Signature=6a0d95f81b1236b88c2f103a6b4158a53bb35ecf1b9b3c72116ce5dec5caf402&X-Amz-SignedHeaders=host&response-expires=Tue%2C%2028%20Apr%202026%2010%3A46%3A12%20GMT" alt="Portfolio lapa 19" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label" style="color: var(--terracotta)">03 — Prasmes</p>
+    <h2 class="section-title reveal">Ko es<br><em>pārvaldāu</em></h2>
+    <div class="skills-list">
+      <div class="skill-item reveal">
+        <p class="skill-number">001</p>
+        <h3 class="skill-name">Grafiskais dizains</h3>
+        <p class="skill-desc">Vizuālā komunikācija, identitāte, reklāmas materiāli drukā un digitāli.</p>
+      </div>
+      <div class="skill-item reveal">
+        <p class="skill-number">002</p>
+        <h3 class="skill-name">Sociālie mediji</h3>
+        <p class="skill-desc">Satura plānošana un publicēšana Instagram, Facebook, TikTok, LinkedIn un X.</p>
+      </div>
+      <div class="skill-item reveal">
+        <p class="skill-number">003</p>
+        <h3 class="skill-name">Fotogrāfija</h3>
+        <p class="skill-desc">Produktu un pasākumu fotogrāfija, apstrāde ar Lightroom un Photoshop.</p>
+      </div>
+      <div class="skill-item reveal">
+        <p class="skill-number">004</p>
+        <h3 class="skill-name">Videografija</h3>
+        <p class="skill-desc">Reels un īsformu video saturs ar CapCut un Adobe Premier.</p>
+      </div>
+      <div class="skill-item reveal">
+        <p class="skill-number">005</p>
+        <h3 class="skill-name">Copywriting</h3>
+        <p class="skill-desc">Teksti reklāmai, sociālajiem medijiem un mārketinga materiāliem.</p>
+      </div>
+      <div class="skill-item reveal">
+        <p class="skill-number">006</p>
+        <h3 class="skill-name">Reklāma</h3>
+        <p class="skill-desc">Digitālās vides grafiskas reklāmas, push paziņojumi, INBOX baneri.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <p class="section-label">04 — Publikācijas</p>
+    <h2 class="section-title reveal">Instagram<br><em>reeli</em></h2>
+    <p style="font-size:1.1rem; font-weight:300; color:var(--warm-grey); margin-bottom:2rem;" class="reveal">RTU ADI video saturs — 2025. gads</p>
+    <div class="pub-links reveal">
+      <a href="https://www.instagram.com/reel/DVsjQ0qjKqM/" target="_blank" class="pub-link">
+        <span class="pub-link-label">RTU ADI Reel #1</span>
+        <span class="pub-link-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/reel/DVQnhJ1jBJL/" target="_blank" class="pub-link">
+        <span class="pub-link-label">RTU ADI Reel #2</span>
+        <span class="pub-link-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/reel/DUqmNEuDIh7/" target="_blank" class="pub-link">
+        <span class="pub-link-label">RTU ADI Reel #3</span>
+        <span class="pub-link-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/reel/DTifJLDjL_L/" target="_blank" class="pub-link">
+        <span class="pub-link-label">RTU ADI Reel #4</span>
+        <span class="pub-link-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label" style="color:rgba(245,240,232,0.5)">05 — Sazināties</p>
+    <h2 class="section-title">Sāksim<br><em>sadarbību</em></h2>
+    <div class="contact-links">
+      <a href="mailto:eliza.vilcina@icloud.com" class="contact-link">eliza.vilcina@icloud.com</a>
+      <a href="tel:+371202026252" class="contact-link">+371 202 026 252</a>
+      <a href="https://instagram.com/elizavilcina" target="_blank" class="contact-link">@elizavilcina</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Eliza Vilcina — Rīga, Latvija</p>
+    <p>Grafiskais dizains & vizuālā komunikācija</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">CLOSE ✕</button>
+    <img src="" id="lightboxImg" alt="">
+  </div>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Lightbox for gallery
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.gallery-grid img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('active');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('active'); });
+  </script>
+</body>
+</html>
